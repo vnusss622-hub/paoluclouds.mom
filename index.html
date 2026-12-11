@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跑路云 paoluclouds.mom — 下一代云原生跑路基础设施</title>
+  <meta name="description" content="paoluclouds.mom 跑路云：0% SLA 保障、超低延迟提桶、全球多节点同步失联。充完即失联，比你的前任更果断。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle background grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Live Outage Banner -->
+  <div class="status-banner" role="status">
+    <div class="container status-banner-inner">
+      <div class="status-pill-inline">
+        <span class="pulse-dot dot-red"></span>
+        <span class="mono status-tag">INCIDENT #404</span>
+        <span class="status-text">全球节点已失联 · 站长正在新加坡樟宜机场候机</span>
+      </div>
+      <div class="status-meta mono">
+        <span>距上次提桶: <strong id="uptime-counter">00:00:00</strong></span>
+        <span class="divider">|</span>
+        <span>在线率: <strong class="text-danger">0.00%</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand" aria-label="paoluclouds.mom 跑路云首页">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="8" fill="#18181B" stroke="#FF5A1F" stroke-width="1.5"/>
+            <path d="M11 23.5C8.5 23.5 7 21.8 7 19.5C7 17.5 8.3 15.9 10.2 15.6C10.9 12.6 13.5 10.5 16.7 10.5C20.2 10.5 23.1 13.1 23.4 16.5C25.5 16.8 27 18.4 27 20.4C27 22.2 25.6 23.5 23.6 23.5H11Z" stroke="#FF5A1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 12L29 12M29 12L26 9M29 12L26 15" stroke="#FACC15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">跑路云</span>
+          <span class="brand-domain mono">paoluclouds.mom</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features">跑路架构</a>
+        <a href="#nodes">失联节点</a>
+        <a href="#pricing">割韭菜套餐</a>
+        <a href="#excuse">公告生成器</a>
+        <a href="#faq">免责声明</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">提交工单</a>
+        <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">立即被割</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#features">跑路架构</a>
+      <a href="#nodes">失联节点</a>
+      <a href="#pricing">割韭菜套餐</a>
+      <a href="#excuse">公告生成器</a>
+      <a href="#faq">免责声明</a>
+      <div class="mobile-nav-actions">
+        <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-block">提交工单</a>
+        <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">立即被割</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span class="mono">PAOLUCLOUDS v4.04 · 2026 年度最速灵车</span>
+          </div>
+
+          <h1 class="hero-title">
+            下一代<span class="text-gradient">云原生跑路</span><br />
+            基础设施
+          </h1>
+
+          <p class="hero-subtitle">
+            <strong>paoluclouds.mom</strong> 致力于为全球开发者提供 <code>0% SLA</code> 保障、毫秒级提桶延迟与一键删库跑路的极致云体验。支持支付宝、微信与 USDT，到账即拉黑，比你的前任更果断。
+          </p>
+
+          <div class="hero-cta">
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <span>立即充值并失联</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>模拟一键跑路</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-value mono">99.99<span class="text-accent">%</span></div>
+              <div class="stat-label">月度跑路达成率</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-value mono">0.8<span class="text-accent">ms</span></div>
+              <div class="stat-label">到账后拉黑延迟</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-value mono" id="victim-count">14,892</div>
+              <div class="stat-label">累计已割韭菜</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal Card -->
+        <div class="hero-console">
+          <div class="console-window">
+            <div class="console-header">
+              <div class="console-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot gray"></span>
+              </div>
+              <div class="console-title mono">root@paoluclouds.mom:~ (即将断开)</div>
+              <div class="console-badge mono">OFFLINE</div>
+            </div>
+
+            <div class="console-body mono" id="terminal-output" aria-live="polite">
+              <div class="term-line"><span class="term-prompt">$</span> paoluclouds status --global</div>
+              <div class="term-line term-muted">[INFO] 正在连接 paoluclouds.mom 主控面板...</div>
+              <div class="term-line term-warn">[WARN] 检测到用户刚续费 3 年期套餐 (¥599.00)</div>
+              <div class="term-line term-accent">[EXEC] 触发自动提桶协议 v4.04...</div>
+              <div class="term-line term-danger">[DONE] 机房电源已拔除 · 微信群已解散 · 域名解析已指向 127.0.0.1</div>
+              <div class="term-line term-muted">提示：点击下方按钮体验真实运维交互 ↓</div>
+            </div>
+
+            <div class="console-controls">
+              <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="cmd-chip mono">ping paoluclouds.mom</a>
+              <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="cmd-chip mono">申请退款</a>
+              <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="cmd-chip mono">联系客服</a>
+              <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="cmd-chip mono">追踪站长</a>
+            </div>
+          </div>
+
+          <!-- Floating Telemetry Mini Cards -->
+          <div class="telemetry-strip">
+            <div class="telemetry-card">
+              <span class="telemetry-label">当前母鸡超售比</span>
+              <span class="telemetry-val mono text-warning">1 : 10,000</span>
+            </div>
+            <div class="telemetry-card">
+              <span class="telemetry-label">工单平均响应</span>
+              <span class="telemetry-val mono text-danger">∞ 天</span>
+            </div>
+            <div class="telemetry-card">
+              <span class="telemetry-label">下个马甲域名</span>
+              <span class="telemetry-val mono">paoluclouds.vip</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Satirical Partners Marquee -->
+    <section class="marquee-section" aria-label="生态合作伙伴">
+      <div class="container">
+        <p class="marquee-eyebrow mono">由以下行业领先的跑路生态提供反向支持</p>
+      </div>
+      <div class="marquee-track-wrapper">
+        <div class="marquee-track mono">
+          <span>⚡ 提桶国际集团</span>
+          <span>🔥 杜甫灵车联盟</span>
+          <span>🌊 鲨鱼咬缆科技</span>
+          <span>🕳️ /dev/null 工单云</span>
+          <span>✈️ 樟宜机场候机厅</span>
+          <span>💀 E5 传家宝超售协会</span>
+          <span>🛑 404 Ventures</span>
+          <span>🔌 物理拔线基金会</span>
+          <!-- Duplicate for seamless loop -->
+          <span>⚡ 提桶国际集团</span>
+          <span>🔥 杜甫灵车联盟</span>
+          <span>🌊 鲨鱼咬缆科技</span>
+          <span>🕳️ /dev/null 工单云</span>
+          <span>✈️ 樟宜机场候机厅</span>
+          <span>💀 E5 传家宝超售协会</span>
+          <span>🛑 404 Ventures</span>
+          <span>🔌 物理拔线基金会</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Bento Grid -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono">ARCHITECTURE // 跑路架构</span>
+          <h2 class="section-title">为极致失联而生的企业级特性</h2>
+          <p class="section-desc">我们重新定义了云计算的可靠性边界——只要承诺足够低，就永远不会违约。</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <div class="card-icon icon-orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+            </div>
+            <div class="card-tag mono">SLA 0.00%</div>
+            <h3>行业最低 SLA 黄金承诺</h3>
+            <p>严格保障每月至少失联 29 天，剩余 1 天仅用于登录官网发布《机房遭遇不可抗力光缆被挖断》的深情致歉信，随后继续失联。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-yellow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="card-tag mono">AI-DRIVEN</div>
+            <h3>全自动智能拔网线</h3>
+            <p>内置 AI 资金嗅探引擎，一旦检测到年付大单入账，0.8ms 内自动触发 BGP 路由黑洞与微信好友单向删除。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+            </div>
+            <div class="card-tag mono">OVERSELL ×10000</div>
+            <h3>量子级母鸡超售</h3>
+            <p>一台十年前的 E5-2680v2 承载全宇宙开发者的梦想。CPU 偷取率高达 99.8%，连 <code>ls</code> 命令都能跑出仪式感。</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <div class="card-icon icon-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/></svg>
+            </div>
+            <div class="card-tag mono">ZERO-TRUST</div>
+            <h3>零信任工单黑洞</h3>
+            <p>您提交的每一个紧急工单都将经过端到端加密，并直接路由至 <code>/dev/null</code>，确保您的隐私绝不被任何客服看到。</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <div class="card-icon icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="card-tag mono">CN2 绕地球</div>
+            <h3>丝滑灵车漂移线路</h3>
+            <p>宣传页标称三网直连 CN2 GIA 独享百兆，实测数据包绕美绕欧绕月球，丢包率常年稳定在吉祥的 88.8%。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            </div>
+            <div class="card-tag mono">MULTI-PASSPORT</div>
+            <h3>站长级多云异地容灾</h3>
+            <p>虽然您的数据没有备份，但我们的站长拥有 7 套全新域名模板与 12 个 Telegram 小号。今天关站，明天换个品牌名继续为您服务。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Disconnected Nodes Dashboard -->
+    <section class="section section-alt" id="nodes">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-eyebrow mono">GLOBAL NETWORK // 全球失联节点</span>
+            <h2 class="section-title">覆盖 6 大洲的同步拔线网络</h2>
+            <p class="section-desc">点击下方按钮实测各区域节点延迟，见证 100% 丢包的纯粹美学。</p>
+          </div>
+          <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>全网一键测速</span>
+          </a>
+        </div>
+
+        <div class="nodes-grid" id="nodes-grid">
+          <!-- Populated by JS or static fallback -->
+          <div class="node-card" data-node="hk">
+            <div class="node-top">
+              <div class="node-region">
+                <span class="node-code mono">HKG-01</span>
+                <h4>香港 · 沙田灵车</h4>
+              </div>
+              <span class="node-status status-dead mono">已拔线</span>
+            </div>
+            <p class="node-route">线路：标称 CN2 GIA / 实测绕火星</p>
+            <div class="node-metrics mono">
+              <div><span class="metric-k">延迟</span><span class="metric-v node-ping">Timeout</span></div>
+              <div><span class="metric-k">丢包率</span><span class="metric-v text-danger">100%</span></div>
+            </div>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs btn-block node-ping-btn">测速 Ping</a>
+          </div>
+
+          <div class="node-card" data-node="jp">
+            <div class="node-top">
+              <div class="node-region">
+                <span class="node-code mono">NRT-02</span>
+                <h4>日本 · 东京绕美</h4>
+              </div>
+              <span class="node-status status-warn mono">提桶中</span>
+            </div>
+            <p class="node-route">线路：IIJ 假直连 / 晚高峰断流</p>
+            <div class="node-metrics mono">
+              <div><span class="metric-k">延迟</span><span class="metric-v node-ping">9999 ms</span></div>
+              <div><span class="metric-k">丢包率</span><span class="metric-v text-warning">98.7%</span></div>
+            </div>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs btn-block node-ping-btn">测速 Ping</a>
+          </div>
+
+          <div class="node-card" data-node="sg">
+            <div class="node-top">
+              <div class="node-region">
+                <span class="node-code mono">SIN-VIP</span>
+                <h4>新加坡 · 站长候机厅</h4>
+              </div>
+              <span class="node-status status-live mono">站长在线</span>
+            </div>
+            <p class="node-route">线路：头等舱专属 Wi-Fi 优先通道</p>
+            <div class="node-metrics mono">
+              <div><span class="metric-k">延迟</span><span class="metric-v node-ping">12 ms (仅站长)</span></div>
+              <div><span class="metric-k">丢包率</span><span class="metric-v text-danger">99.9%</span></div>
+            </div>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs btn-block node-ping-btn">测速 Ping</a>
+          </div>
+
+          <div class="node-card" data-node="us">
+            <div class="node-top">
+              <div class="node-region">
+                <span class="node-code mono">SJC-04</span>
+                <h4>美国 · 圣何塞大风吹</h4>
+              </div>
+              <span class="node-status status-dead mono">欠费停机</span>
+            </div>
+            <p class="node-route">线路：163 极致拥堵 / 随时删机</p>
+            <div class="node-metrics mono">
+              <div><span class="metric-k">延迟</span><span class="metric-v node-ping">NaN ms</span></div>
+              <div><span class="metric-k">丢包率</span><span class="metric-v text-danger">100%</span></div>
+            </div>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs btn-block node-ping-btn">测速 Ping</a>
+          </div>
+
+          <div class="node-card" data-node="de">
+            <div class="node-top">
+              <div class="node-region">
+                <span class="node-code mono">FRA-05</span>
+                <h4>德国 · 法兰克福黑洞</h4>
+              </div>
+              <span class="node-status status-dead mono">路由黑洞</span>
+            </div>
+            <p class="node-route">线路：BGP 永久 Null0 吸收</p>
+            <div class="node-metrics mono">
+              <div><span class="metric-k">延迟</span><span class="metric-v node-ping">∞ ms</span></div>
+              <div><span class="metric-k">丢包率</span><span class="metric-v text-danger">100%</span></div>
+            </div>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs btn-block node-ping-btn">测速 Ping</a>
+          </div>
+
+          <div class="node-card" data-node="home">
+            <div class="node-top">
+              <div class="node-region">
+                <span class="node-code mono">BED-99</span>
+                <h4>家宽 · 站长床底主机</h4>
+              </div>
+              <span class="node-status status-warn mono">停电重启</span>
+            </div>
+            <p class="node-route">线路：小区百兆宽带 / 站长妈拔插头</p>
+            <div class="node-metrics mono">
+              <div><span class="metric-k">延迟</span><span class="metric-v node-ping">404 ms</span></div>
+              <div><span class="metric-k">丢包率</span><span class="metric-v text-warning">94.2%</span></div>
+            </div>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs btn-block node-ping-btn">测速 Ping</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono">PRICING // 割韭菜套餐</span>
+          <h2 class="section-title">透明定价，买得越久跑得越快</h2>
+          <p class="section-desc">所有套餐均不支持退款。强烈建议选择「终身买断」，帮站长早日凑齐头等舱机票。</p>
+
+          <div class="billing-toggle" role="group" aria-label="计费周期切换">
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="toggle-btn active">月付体验 (7天跑路)</a>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="toggle-btn">
+              终身买断
+              <span class="toggle-badge">跑路加速 300%</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <div class="price-card">
+            <div class="price-head">
+              <span class="plan-name">入门灵车版</span>
+              <span class="plan-code mono">STARTER</span>
+            </div>
+            <p class="plan-desc">适合想用一顿早饭钱体验「人间蒸发」的新手用户。</p>
+            <div class="price-amount">
+              <span class="currency">¥</span>
+              <span class="amount mono" data-monthly="9.9" data-lifetime="99">9.9</span>
+              <span class="period" data-monthly="/ 月" data-lifetime="/ 终身 (约3天)">/ 月</span>
+            </div>
+            <ul class="plan-features">
+              <li>1 vCPU (E5-2680v2 传家宝超售版)</li>
+              <li>512MB 内存 (其中 480MB 为虚拟 Swap)</li>
+              <li>100GB 月流量 (限速 128Kbps)</li>
+              <li>预计存活时间：3 ~ 7 天</li>
+              <li>工单服务：已读不回</li>
+            </ul>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
+              立即上车
+            </a>
+          </div>
+
+          <!-- Pro (Highlighted) -->
+          <div class="price-card price-card-featured">
+            <div class="featured-ribbon mono">站长强推 · 跑路首选</div>
+            <div class="price-head">
+              <span class="plan-name">旗舰提桶版</span>
+              <span class="plan-code mono">PRO</span>
+            </div>
+            <p class="plan-desc">为追求极致情绪价值的进阶开发者定制，到账即刻触发失联。</p>
+            <div class="price-amount">
+              <span class="currency">¥</span>
+              <span class="amount mono" data-monthly="39" data-lifetime="199">39</span>
+              <span class="period" data-monthly="/ 月" data-lifetime="/ 终身 (约12小时)">/ 月</span>
+            </div>
+            <ul class="plan-features">
+              <li>4 vCPU (PPT 标称 64 核高频)</li>
+              <li>8GB 内存 (开机即刻 OOM Killer)</li>
+              <li>无限流量 (超过 10GB 自动永久暂停)</li>
+              <li>专属「光缆被鲨鱼咬断」优先通知权</li>
+              <li>赠送站长微信朋友圈屏蔽大礼包</li>
+            </ul>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+              立即被割
+            </a>
+          </div>
+
+          <!-- Enterprise -->
+          <div class="price-card">
+            <div class="price-head">
+              <span class="plan-name">企业删库版</span>
+              <span class="plan-code mono">ENTERPRISE</span>
+            </div>
+            <p class="plan-desc">尊贵大冤种专属，提供一对一私人订制跑路仪式感。</p>
+            <div class="price-amount">
+              <span class="currency">¥</span>
+              <span class="amount mono" data-monthly="999" data-lifetime="9999">999</span>
+              <span class="period" data-monthly="/ 月" data-lifetime="/ 终身 (秒跑)">/ 月</span>
+            </div>
+            <ul class="plan-features">
+              <li>独享物理机 (部署在站长家床底下)</li>
+              <li>站长亲自为您撰写 800 字深情跑路信</li>
+              <li>附赠「维权微信群」群主体验卡一张</li>
+              <li>支持 USDT 匿名打款，彻底杜绝追责</li>
+              <li>99.99% 概率明天换马甲重开</li>
+            </ul>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
+              赞助站长买机票
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Runaway Excuse Generator -->
+    <section class="section section-alt" id="excuse">
+      <div class="container">
+        <div class="excuse-box">
+          <div class="excuse-header">
+            <div>
+              <span class="section-eyebrow mono">AI EXCUSE ENGINE // 跑路公告生成器</span>
+              <h2 class="section-title">不知道怎么体面关站？一键生成经典公告</h2>
+            </div>
+            <div class="excuse-actions">
+              <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-primary">换一条跑路理由</a>
+              <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">复制公告</a>
+            </div>
+          </div>
+
+          <div class="excuse-card">
+            <div class="excuse-meta mono">
+              <span class="badge-danger">官方紧急通告</span>
+              <span id="excuse-id">NOTICE #2026-0404</span>
+              <span id="excuse-date">发布时间：刚刚 (随后已解散群聊)</span>
+            </div>
+            <blockquote class="excuse-text" id="excuse-text">
+              【紧急通知】尊敬的 paoluclouds.mom 用户：由于太平洋海底光缆昨日遭遇深海大白鲨精准啃咬，叠加合作机房财务主管连夜出家，本站所有服务器将在 3 分钟后进入「永久性深度维护」状态。我们已将您的工单备份至宇宙微波背景辐射中，江湖路远，有缘在下一个新域名再见！
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <span class="section-eyebrow mono">FAQ // 常见免责问答</span>
+          <h2 class="section-title">在您付款前，我们先把丑话说在前头</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>真的支持 3 天无理由退款吗？</summary>
+            <p>当然支持！前提是您在付款后的 3 天内还能找到我们的官网、工单系统、客服微信或者站长本人。根据历史统计，通常在第 2 小时我们就已经联系不上了。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>我的业务数据丢失了怎么办？</summary>
+            <p>我们强烈奉行「无状态极简主义」。数据没了可以再写，但您这次交的学费换来的宝贵防骗经验，将陪伴您整个职业生涯，这难道不是最划算的云投资吗？</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>为什么我提交的工单一直显示「正在分配工程师」？</summary>
+            <p>因为我们公司一共就 1 个人，既当 CEO 又当运维，目前他正在办理登机手续，手机已开启飞行模式。等他落地后将直接更换新手机卡。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>paoluclouds.mom 跑路后，我还能在哪里找到你们？</summary>
+            <p>请放心，我们深耕灵车行业多年。关站 48 小时后，您大概率会在各大论坛看到一个 UI 一模一样、标榜「大厂背书 · 绝不跑路」的全新云服务商，那就是我们。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>这个网站是真的卖服务器的吗？</summary>
+            <p>当然不是！<strong>paoluclouds.mom</strong> 纯属开发者幽默整活项目，不提供任何真实充值与服务器售卖。请广大网友擦亮眼睛，远离超低价年付灵车，重要数据勤做异地备份！</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <span class="mono cta-tag">READY TO DISAPPEAR?</span>
+          <h2>准备好体验人生第一台灵车了吗？</h2>
+          <p>无需实名认证，无需绑定信用卡，点击下方按钮立即领取您的专属「跑路云受害者电子证书」。</p>
+          <div class="cta-buttons">
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              立即模拟被跑路
+            </a>
+            <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">再看一眼槽点</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-name">跑路云</span>
+          <span class="brand-domain mono">paoluclouds.mom</span>
+        </div>
+        <p class="footer-note">
+          © 2026 paoluclouds.mom 跑路云 · 纯属整活演示落地页，无真实交易功能。珍爱钱包，远离黑心灵车商家。
+        </p>
+      </div>
+      <div class="footer-links mono">
+        <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer">服务条款 (免责版)</a>
+        <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer">状态页 (永远离线)</a>
+        <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="link-btn">维权群 (已满500人)</a>
+        <a href="https://tiziy01.ladderaff.com/#/?code=ycC1d2kC" target="_blank" rel="noopener noreferrer" class="link-btn">联系站长 (查无此人)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Prank Checkout / Certificate Modal -->
+  <div class="modal-backdrop" id="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="关闭弹窗">&times;</button>
+
+      <!-- Step 1: Fake Checkout -->
+      <div id="modal-step-pay">
+        <span class="mono modal-eyebrow">PAOLUCLOUDS FAST CHECKOUT // 极速收割台</span>
+        <h3 id="modal-title">确认赞助站长</h3>
+        <div class="order-summary">
+          <div class="order-row">
+            <span>所选套餐</span>
+            <strong id="order-plan-name">旗舰提桶版</strong>
+          </div>
+          <div class="order-row">
+            <span>预计存活时长</span>
+            <strong class="text-warning">付款后 3 秒</strong>
+          </div>
+          <div class="order-row order-total">
+            <span>应付金额 (纯属模拟)</span>
+            <strong class="mono text-accent" id="order-plan-price">¥199</strong>
+          </div>
+        </div>
+
+        <div class="pay-methods">
+          <label class="pay-option selected">
+            <input type="radio" name="pay" value="alipay" checked />
+            <span>支付宝直接打款 (不退)</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="pay" value="usdt" />
+            <span>USDT-TRC20 匿名捐赠</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="pay" value="ticket" />
+            <span>直接帮站长订头等舱</span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-lg btn-block" id="btn-confirm-pay">
+          模拟付款并触发跑路
+        </button>
+        <p class="modal-disclaimer">提示：此为前端整活演示，不会产生任何真实扣款。</p>
+      </div>
+
+      <!-- Step 2: Running Away Animation -->
+      <div id="modal-step-loading" hidden>
+        <div class="escape-loader">
+          <div class="spinner"></div>
+          <h3 id="escape-status-title">正在收款...</h3>
+          <p class="mono" id="escape-status-log">连接网关 paoluclouds.mom/pay ...</p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="escape-progress"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Victim Certificate -->
+      <div id="modal-step-done" hidden>
+        <div class="cert-card">
+          <div class="cert-stamp mono">已跑路</div>
+          <span class="mono cert-eyebrow">PAOLUCLOUDS.MOM OFFICIAL CERTIFICATE</span>
+          <h3>🎉 恭喜！您已被成功跑路</h3>
+          <p class="cert-body">
+            兹证明阁下于 <strong class="mono" id="cert-time"></strong> 在 <strong>paoluclouds.mom</strong> 体验了「<strong id="cert-plan"></strong>」，成功助力站长升级为商务舱，荣获年度「防骗意识觉醒先锋」称号！
+          </p>
+          <div class="cert-meta mono">
+            <span>证书编号: PLZ-<span id="cert-id">404888</span></span>
+            <span>退款概率: 0.000%</span>
+          </div>
+        </div>
+        <div class="modal-done-actions">
+          <button class="btn btn-primary btn-block" id="btn-copy-cert">复制装逼战报</button>
+          <button class="btn btn-ghost btn-block" id="btn-close-done">含泪关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
